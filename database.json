@@ -1,9 +1,9 @@
 {
   "Version": [
     0,
-    748,
+    749,
     0,
-    7481526
+    7491426
   ],
   "Classes": {
     "Accessory": {
@@ -568,6 +568,9 @@
           "BinaryString": ""
         },
         "SlimHash": {
+          "SharedString": ""
+        },
+        "SlimNormalizationData": {
           "SharedString": ""
         },
         "SourceAssetId": {
@@ -2511,7 +2514,7 @@
       "Properties": {
         "AnimationContent": {
           "Name": "AnimationContent",
-          "Scriptability": "None",
+          "Scriptability": "ReadWrite",
           "DataType": {
             "Value": "Content"
           },
@@ -2524,7 +2527,7 @@
         },
         "AutoPlay": {
           "Name": "AutoPlay",
-          "Scriptability": "None",
+          "Scriptability": "ReadWrite",
           "DataType": {
             "Value": "Bool"
           },
@@ -2552,7 +2555,7 @@
         },
         "Enabled": {
           "Name": "Enabled",
-          "Scriptability": "None",
+          "Scriptability": "ReadWrite",
           "DataType": {
             "Value": "Bool"
           },
@@ -2565,7 +2568,7 @@
         },
         "IsPlaying": {
           "Name": "IsPlaying",
-          "Scriptability": "None",
+          "Scriptability": "Read",
           "DataType": {
             "Value": "Bool"
           },
@@ -2581,7 +2584,7 @@
         },
         "Loop": {
           "Name": "Loop",
-          "Scriptability": "None",
+          "Scriptability": "ReadWrite",
           "DataType": {
             "Value": "Bool"
           },
@@ -2626,7 +2629,7 @@
         },
         "Speed": {
           "Name": "Speed",
-          "Scriptability": "None",
+          "Scriptability": "ReadWrite",
           "DataType": {
             "Value": "Float32"
           },
@@ -2639,7 +2642,7 @@
         },
         "TimePosition": {
           "Name": "TimePosition",
-          "Scriptability": "None",
+          "Scriptability": "ReadWrite",
           "DataType": {
             "Value": "Float64"
           },
@@ -2667,11 +2670,50 @@
         }
       },
       "DefaultProperties": {
+        "AnimationContent": {
+          "Content": "None"
+        },
         "Archivable": {
+          "Bool": true
+        },
+        "Attributes": {
+          "Attributes": {}
+        },
+        "AutoPlay": {
+          "Bool": true
+        },
+        "Capabilities": {
+          "SecurityCapabilities": 0
+        },
+        "Enabled": {
           "Bool": true
         },
         "HistoryId": {
           "UniqueId": "00000000000000000000000000000000"
+        },
+        "Loop": {
+          "Bool": true
+        },
+        "ParametersSerialize": {
+          "BinaryString": ""
+        },
+        "Sandboxed": {
+          "Bool": false
+        },
+        "SerializedOverrides": {
+          "BinaryString": ""
+        },
+        "SourceAssetId": {
+          "Int64": -1
+        },
+        "Speed": {
+          "Float32": 1.0
+        },
+        "Tags": {
+          "Tags": []
+        },
+        "Track": {
+          "String": ""
         },
         "UniqueId": {
           "UniqueId": "00000000000000000000000000000000"
@@ -4531,6 +4573,21 @@
               "Serialization": "Serializes"
             }
           }
+        },
+        "StartDistance": {
+          "Name": "StartDistance",
+          "Scriptability": "ReadWrite",
+          "DataType": {
+            "Value": "Float32"
+          },
+          "Tags": [
+            "NotBrowsable"
+          ],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "Serializes"
+            }
+          }
         }
       },
       "DefaultProperties": {
@@ -4580,6 +4637,9 @@
         },
         "SourceAssetId": {
           "Int64": -1
+        },
+        "StartDistance": {
+          "Float32": 0.0
         },
         "Tags": {
           "Tags": []
@@ -7351,6 +7411,19 @@
             }
           }
         },
+        "Layout": {
+          "Name": "Layout",
+          "Scriptability": "ReadWrite",
+          "DataType": {
+            "Enum": "AudioChannelLayout"
+          },
+          "Tags": [],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "Serializes"
+            }
+          }
+        },
         "TimeLength": {
           "Name": "TimeLength",
           "Scriptability": "Read",
@@ -7383,6 +7456,9 @@
         },
         "IsRecording": {
           "Bool": false
+        },
+        "Layout": {
+          "Enum": 1
         },
         "Sandboxed": {
           "Bool": false
@@ -9247,6 +9323,19 @@
               "Serialization": "Serializes"
             }
           }
+        },
+        "HighFidelityMotionEnabled": {
+          "Name": "HighFidelityMotionEnabled",
+          "Scriptability": "None",
+          "DataType": {
+            "Value": "Bool"
+          },
+          "Tags": [],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "Serializes"
+            }
+          }
         }
       },
       "DefaultProperties": {
@@ -9298,6 +9387,9 @@
         "EnableTurning": {
           "Bool": true
         },
+        "HighFidelityMotionEnabled": {
+          "Bool": false
+        },
         "HistoryId": {
           "UniqueId": "00000000000000000000000000000000"
         },
@@ -9342,7 +9434,25 @@
           "DataType": {
             "Value": "Int64"
           },
-          "Tags": [],
+          "Tags": [
+            "NotReplicated"
+          ],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "DoesNotSerialize"
+            }
+          }
+        },
+        "BackAccessoryOverrideStorage": {
+          "Name": "BackAccessoryOverrideStorage",
+          "Scriptability": "None",
+          "DataType": {
+            "Value": "Int64"
+          },
+          "Tags": [
+            "Hidden",
+            "NotScriptable"
+          ],
           "Kind": {
             "Canonical": {
               "Serialization": "Serializes"
@@ -9662,7 +9772,25 @@
           "DataType": {
             "Value": "Int64"
           },
-          "Tags": [],
+          "Tags": [
+            "NotReplicated"
+          ],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "DoesNotSerialize"
+            }
+          }
+        },
+        "FaceAccessoryOverrideStorage": {
+          "Name": "FaceAccessoryOverrideStorage",
+          "Scriptability": "None",
+          "DataType": {
+            "Value": "Int64"
+          },
+          "Tags": [
+            "Hidden",
+            "NotScriptable"
+          ],
           "Kind": {
             "Canonical": {
               "Serialization": "Serializes"
@@ -9675,7 +9803,25 @@
           "DataType": {
             "Value": "Int64"
           },
-          "Tags": [],
+          "Tags": [
+            "NotReplicated"
+          ],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "DoesNotSerialize"
+            }
+          }
+        },
+        "FrontAccessoryOverrideStorage": {
+          "Name": "FrontAccessoryOverrideStorage",
+          "Scriptability": "None",
+          "DataType": {
+            "Value": "Int64"
+          },
+          "Tags": [
+            "Hidden",
+            "NotScriptable"
+          ],
           "Kind": {
             "Canonical": {
               "Serialization": "Serializes"
@@ -9688,7 +9834,25 @@
           "DataType": {
             "Value": "Int64"
           },
-          "Tags": [],
+          "Tags": [
+            "NotReplicated"
+          ],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "DoesNotSerialize"
+            }
+          }
+        },
+        "HairAccessoryOverrideStorage": {
+          "Name": "HairAccessoryOverrideStorage",
+          "Scriptability": "None",
+          "DataType": {
+            "Value": "Int64"
+          },
+          "Tags": [
+            "Hidden",
+            "NotScriptable"
+          ],
           "Kind": {
             "Canonical": {
               "Serialization": "Serializes"
@@ -9701,7 +9865,25 @@
           "DataType": {
             "Value": "Int64"
           },
-          "Tags": [],
+          "Tags": [
+            "NotReplicated"
+          ],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "DoesNotSerialize"
+            }
+          }
+        },
+        "HeadAccessoryOverrideStorage": {
+          "Name": "HeadAccessoryOverrideStorage",
+          "Scriptability": "None",
+          "DataType": {
+            "Value": "Int64"
+          },
+          "Tags": [
+            "Hidden",
+            "NotScriptable"
+          ],
           "Kind": {
             "Canonical": {
               "Serialization": "Serializes"
@@ -9740,7 +9922,25 @@
           "DataType": {
             "Value": "Int64"
           },
-          "Tags": [],
+          "Tags": [
+            "NotReplicated"
+          ],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "DoesNotSerialize"
+            }
+          }
+        },
+        "NeckAccessoryOverrideStorage": {
+          "Name": "NeckAccessoryOverrideStorage",
+          "Scriptability": "None",
+          "DataType": {
+            "Value": "Int64"
+          },
+          "Tags": [
+            "Hidden",
+            "NotScriptable"
+          ],
           "Kind": {
             "Canonical": {
               "Serialization": "Serializes"
@@ -9753,7 +9953,25 @@
           "DataType": {
             "Value": "Int64"
           },
-          "Tags": [],
+          "Tags": [
+            "NotReplicated"
+          ],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "DoesNotSerialize"
+            }
+          }
+        },
+        "ShoulderAccessoryOverrideStorage": {
+          "Name": "ShoulderAccessoryOverrideStorage",
+          "Scriptability": "None",
+          "DataType": {
+            "Value": "Int64"
+          },
+          "Tags": [
+            "Hidden",
+            "NotScriptable"
+          ],
           "Kind": {
             "Canonical": {
               "Serialization": "Serializes"
@@ -9766,7 +9984,25 @@
           "DataType": {
             "Value": "Int64"
           },
-          "Tags": [],
+          "Tags": [
+            "NotReplicated"
+          ],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "DoesNotSerialize"
+            }
+          }
+        },
+        "WaistAccessoryOverrideStorage": {
+          "Name": "WaistAccessoryOverrideStorage",
+          "Scriptability": "None",
+          "DataType": {
+            "Value": "Int64"
+          },
+          "Tags": [
+            "Hidden",
+            "NotScriptable"
+          ],
           "Kind": {
             "Canonical": {
               "Serialization": "Serializes"
@@ -9784,7 +10020,7 @@
         "Attributes": {
           "Attributes": {}
         },
-        "BackAccessoryOverride": {
+        "BackAccessoryOverrideStorage": {
           "Int64": -1
         },
         "Capabilities": {
@@ -9853,16 +10089,16 @@
         "EnableVFX": {
           "Bool": true
         },
-        "FaceAccessoryOverride": {
+        "FaceAccessoryOverrideStorage": {
           "Int64": -1
         },
-        "FrontAccessoryOverride": {
+        "FrontAccessoryOverrideStorage": {
           "Int64": -1
         },
-        "HairAccessoryOverride": {
+        "HairAccessoryOverrideStorage": {
           "Int64": -1
         },
-        "HeadAccessoryOverride": {
+        "HeadAccessoryOverrideStorage": {
           "Int64": -1
         },
         "HistoryId": {
@@ -9878,7 +10114,7 @@
         "LimitMethod": {
           "Enum": 1
         },
-        "NeckAccessoryOverride": {
+        "NeckAccessoryOverrideStorage": {
           "Int64": -1
         },
         "Sandboxed": {
@@ -9887,7 +10123,7 @@
         "SerializedOverrides": {
           "BinaryString": ""
         },
-        "ShoulderAccessoryOverride": {
+        "ShoulderAccessoryOverrideStorage": {
           "Int64": -1
         },
         "SourceAssetId": {
@@ -9899,7 +10135,7 @@
         "UniqueId": {
           "UniqueId": "00000000000000000000000000000000"
         },
-        "WaistAccessoryOverride": {
+        "WaistAccessoryOverrideStorage": {
           "Int64": -1
         }
       }
@@ -9943,7 +10179,25 @@
           "DataType": {
             "Value": "Int64"
           },
-          "Tags": [],
+          "Tags": [
+            "NotReplicated"
+          ],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "DoesNotSerialize"
+            }
+          }
+        },
+        "ClimbAnimationOverrideStorage": {
+          "Name": "ClimbAnimationOverrideStorage",
+          "Scriptability": "None",
+          "DataType": {
+            "Value": "Int64"
+          },
+          "Tags": [
+            "Hidden",
+            "NotScriptable"
+          ],
           "Kind": {
             "Canonical": {
               "Serialization": "Serializes"
@@ -10256,7 +10510,25 @@
           "DataType": {
             "Value": "Int64"
           },
-          "Tags": [],
+          "Tags": [
+            "NotReplicated"
+          ],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "DoesNotSerialize"
+            }
+          }
+        },
+        "FallAnimationOverrideStorage": {
+          "Name": "FallAnimationOverrideStorage",
+          "Scriptability": "None",
+          "DataType": {
+            "Value": "Int64"
+          },
+          "Tags": [
+            "Hidden",
+            "NotScriptable"
+          ],
           "Kind": {
             "Canonical": {
               "Serialization": "Serializes"
@@ -10269,7 +10541,25 @@
           "DataType": {
             "Value": "Int64"
           },
-          "Tags": [],
+          "Tags": [
+            "NotReplicated"
+          ],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "DoesNotSerialize"
+            }
+          }
+        },
+        "IdleAltAnimationOverrideStorage": {
+          "Name": "IdleAltAnimationOverrideStorage",
+          "Scriptability": "None",
+          "DataType": {
+            "Value": "Int64"
+          },
+          "Tags": [
+            "Hidden",
+            "NotScriptable"
+          ],
           "Kind": {
             "Canonical": {
               "Serialization": "Serializes"
@@ -10282,7 +10572,25 @@
           "DataType": {
             "Value": "Int64"
           },
-          "Tags": [],
+          "Tags": [
+            "NotReplicated"
+          ],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "DoesNotSerialize"
+            }
+          }
+        },
+        "IdleAnimationOverrideStorage": {
+          "Name": "IdleAnimationOverrideStorage",
+          "Scriptability": "None",
+          "DataType": {
+            "Value": "Int64"
+          },
+          "Tags": [
+            "Hidden",
+            "NotScriptable"
+          ],
           "Kind": {
             "Canonical": {
               "Serialization": "Serializes"
@@ -10295,7 +10603,25 @@
           "DataType": {
             "Value": "Int64"
           },
-          "Tags": [],
+          "Tags": [
+            "NotReplicated"
+          ],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "DoesNotSerialize"
+            }
+          }
+        },
+        "JumpAnimationOverrideStorage": {
+          "Name": "JumpAnimationOverrideStorage",
+          "Scriptability": "None",
+          "DataType": {
+            "Value": "Int64"
+          },
+          "Tags": [
+            "Hidden",
+            "NotScriptable"
+          ],
           "Kind": {
             "Canonical": {
               "Serialization": "Serializes"
@@ -10308,7 +10634,25 @@
           "DataType": {
             "Value": "Int64"
           },
-          "Tags": [],
+          "Tags": [
+            "NotReplicated"
+          ],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "DoesNotSerialize"
+            }
+          }
+        },
+        "MoodAnimationOverrideStorage": {
+          "Name": "MoodAnimationOverrideStorage",
+          "Scriptability": "None",
+          "DataType": {
+            "Value": "Int64"
+          },
+          "Tags": [
+            "Hidden",
+            "NotScriptable"
+          ],
           "Kind": {
             "Canonical": {
               "Serialization": "Serializes"
@@ -10321,7 +10665,25 @@
           "DataType": {
             "Value": "Int64"
           },
-          "Tags": [],
+          "Tags": [
+            "NotReplicated"
+          ],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "DoesNotSerialize"
+            }
+          }
+        },
+        "RunAnimationOverrideStorage": {
+          "Name": "RunAnimationOverrideStorage",
+          "Scriptability": "None",
+          "DataType": {
+            "Value": "Int64"
+          },
+          "Tags": [
+            "Hidden",
+            "NotScriptable"
+          ],
           "Kind": {
             "Canonical": {
               "Serialization": "Serializes"
@@ -10334,7 +10696,25 @@
           "DataType": {
             "Value": "Int64"
           },
-          "Tags": [],
+          "Tags": [
+            "NotReplicated"
+          ],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "DoesNotSerialize"
+            }
+          }
+        },
+        "SwimAnimationOverrideStorage": {
+          "Name": "SwimAnimationOverrideStorage",
+          "Scriptability": "None",
+          "DataType": {
+            "Value": "Int64"
+          },
+          "Tags": [
+            "Hidden",
+            "NotScriptable"
+          ],
           "Kind": {
             "Canonical": {
               "Serialization": "Serializes"
@@ -10347,7 +10727,25 @@
           "DataType": {
             "Value": "Int64"
           },
-          "Tags": [],
+          "Tags": [
+            "NotReplicated"
+          ],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "DoesNotSerialize"
+            }
+          }
+        },
+        "SwimIdleAnimationOverrideStorage": {
+          "Name": "SwimIdleAnimationOverrideStorage",
+          "Scriptability": "None",
+          "DataType": {
+            "Value": "Int64"
+          },
+          "Tags": [
+            "Hidden",
+            "NotScriptable"
+          ],
           "Kind": {
             "Canonical": {
               "Serialization": "Serializes"
@@ -10360,7 +10758,25 @@
           "DataType": {
             "Value": "Int64"
           },
-          "Tags": [],
+          "Tags": [
+            "NotReplicated"
+          ],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "DoesNotSerialize"
+            }
+          }
+        },
+        "WalkAnimationOverrideStorage": {
+          "Name": "WalkAnimationOverrideStorage",
+          "Scriptability": "None",
+          "DataType": {
+            "Value": "Int64"
+          },
+          "Tags": [
+            "Hidden",
+            "NotScriptable"
+          ],
           "Kind": {
             "Canonical": {
               "Serialization": "Serializes"
@@ -10384,7 +10800,7 @@
         "Capabilities": {
           "SecurityCapabilities": 0
         },
-        "ClimbAnimationOverride": {
+        "ClimbAnimationOverrideStorage": {
           "Int64": -1
         },
         "CustomClimbAnimationEnabled": {
@@ -10447,25 +10863,25 @@
         "CustomWalkAnimationId": {
           "Int64": 0
         },
-        "FallAnimationOverride": {
+        "FallAnimationOverrideStorage": {
           "Int64": -1
         },
         "HistoryId": {
           "UniqueId": "00000000000000000000000000000000"
         },
-        "IdleAltAnimationOverride": {
+        "IdleAltAnimationOverrideStorage": {
           "Int64": -1
         },
-        "IdleAnimationOverride": {
+        "IdleAnimationOverrideStorage": {
           "Int64": -1
         },
-        "JumpAnimationOverride": {
+        "JumpAnimationOverrideStorage": {
           "Int64": -1
         },
-        "MoodAnimationOverride": {
+        "MoodAnimationOverrideStorage": {
           "Int64": -1
         },
-        "RunAnimationOverride": {
+        "RunAnimationOverrideStorage": {
           "Int64": -1
         },
         "Sandboxed": {
@@ -10477,10 +10893,10 @@
         "SourceAssetId": {
           "Int64": -1
         },
-        "SwimAnimationOverride": {
+        "SwimAnimationOverrideStorage": {
           "Int64": -1
         },
-        "SwimIdleAnimationOverride": {
+        "SwimIdleAnimationOverrideStorage": {
           "Int64": -1
         },
         "Tags": {
@@ -10489,7 +10905,7 @@
         "UniqueId": {
           "UniqueId": "00000000000000000000000000000000"
         },
-        "WalkAnimationOverride": {
+        "WalkAnimationOverrideStorage": {
           "Int64": -1
         }
       }
@@ -11044,7 +11460,25 @@
           "DataType": {
             "Value": "Int64"
           },
-          "Tags": [],
+          "Tags": [
+            "NotReplicated"
+          ],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "DoesNotSerialize"
+            }
+          }
+        },
+        "HeadOverrideStorage": {
+          "Name": "HeadOverrideStorage",
+          "Scriptability": "None",
+          "DataType": {
+            "Value": "Int64"
+          },
+          "Tags": [
+            "Hidden",
+            "NotScriptable"
+          ],
           "Kind": {
             "Canonical": {
               "Serialization": "Serializes"
@@ -11072,7 +11506,25 @@
           "DataType": {
             "Value": "Int64"
           },
-          "Tags": [],
+          "Tags": [
+            "NotReplicated"
+          ],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "DoesNotSerialize"
+            }
+          }
+        },
+        "LeftArmOverrideStorage": {
+          "Name": "LeftArmOverrideStorage",
+          "Scriptability": "None",
+          "DataType": {
+            "Value": "Int64"
+          },
+          "Tags": [
+            "Hidden",
+            "NotScriptable"
+          ],
           "Kind": {
             "Canonical": {
               "Serialization": "Serializes"
@@ -11085,7 +11537,25 @@
           "DataType": {
             "Value": "Int64"
           },
-          "Tags": [],
+          "Tags": [
+            "NotReplicated"
+          ],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "DoesNotSerialize"
+            }
+          }
+        },
+        "LeftLegOverrideStorage": {
+          "Name": "LeftLegOverrideStorage",
+          "Scriptability": "None",
+          "DataType": {
+            "Value": "Int64"
+          },
+          "Tags": [
+            "Hidden",
+            "NotScriptable"
+          ],
           "Kind": {
             "Canonical": {
               "Serialization": "Serializes"
@@ -11098,7 +11568,25 @@
           "DataType": {
             "Value": "Int64"
           },
-          "Tags": [],
+          "Tags": [
+            "NotReplicated"
+          ],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "DoesNotSerialize"
+            }
+          }
+        },
+        "RightArmOverrideStorage": {
+          "Name": "RightArmOverrideStorage",
+          "Scriptability": "None",
+          "DataType": {
+            "Value": "Int64"
+          },
+          "Tags": [
+            "Hidden",
+            "NotScriptable"
+          ],
           "Kind": {
             "Canonical": {
               "Serialization": "Serializes"
@@ -11111,7 +11599,25 @@
           "DataType": {
             "Value": "Int64"
           },
-          "Tags": [],
+          "Tags": [
+            "NotReplicated"
+          ],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "DoesNotSerialize"
+            }
+          }
+        },
+        "RightLegOverrideStorage": {
+          "Name": "RightLegOverrideStorage",
+          "Scriptability": "None",
+          "DataType": {
+            "Value": "Int64"
+          },
+          "Tags": [
+            "Hidden",
+            "NotScriptable"
+          ],
           "Kind": {
             "Canonical": {
               "Serialization": "Serializes"
@@ -11137,7 +11643,25 @@
           "DataType": {
             "Value": "Int64"
           },
-          "Tags": [],
+          "Tags": [
+            "NotReplicated"
+          ],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "DoesNotSerialize"
+            }
+          }
+        },
+        "TorsoOverrideStorage": {
+          "Name": "TorsoOverrideStorage",
+          "Scriptability": "None",
+          "DataType": {
+            "Value": "Int64"
+          },
+          "Tags": [
+            "Hidden",
+            "NotScriptable"
+          ],
           "Kind": {
             "Canonical": {
               "Serialization": "Serializes"
@@ -11302,7 +11826,7 @@
             5.5
           ]
         },
-        "HeadOverride": {
+        "HeadOverrideStorage": {
           "Int64": -1
         },
         "HistoryId": {
@@ -11311,16 +11835,16 @@
         "KeepPlayerHead": {
           "Bool": true
         },
-        "LeftArmOverride": {
+        "LeftArmOverrideStorage": {
           "Int64": -1
         },
-        "LeftLegOverride": {
+        "LeftLegOverrideStorage": {
           "Int64": -1
         },
-        "RightArmOverride": {
+        "RightArmOverrideStorage": {
           "Int64": -1
         },
-        "RightLegOverride": {
+        "RightLegOverrideStorage": {
           "Int64": -1
         },
         "Sandboxed": {
@@ -11338,7 +11862,7 @@
         "Tags": {
           "Tags": []
         },
-        "TorsoOverride": {
+        "TorsoOverrideStorage": {
           "Int64": -1
         },
         "UniqueId": {
@@ -11427,7 +11951,25 @@
           "DataType": {
             "Value": "Int64"
           },
-          "Tags": [],
+          "Tags": [
+            "NotReplicated"
+          ],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "DoesNotSerialize"
+            }
+          }
+        },
+        "ClassicPantsOverrideStorage": {
+          "Name": "ClassicPantsOverrideStorage",
+          "Scriptability": "None",
+          "DataType": {
+            "Value": "Int64"
+          },
+          "Tags": [
+            "Hidden",
+            "NotScriptable"
+          ],
           "Kind": {
             "Canonical": {
               "Serialization": "Serializes"
@@ -11440,7 +11982,25 @@
           "DataType": {
             "Value": "Int64"
           },
-          "Tags": [],
+          "Tags": [
+            "NotReplicated"
+          ],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "DoesNotSerialize"
+            }
+          }
+        },
+        "ClassicShirtOverrideStorage": {
+          "Name": "ClassicShirtOverrideStorage",
+          "Scriptability": "None",
+          "DataType": {
+            "Value": "Int64"
+          },
+          "Tags": [
+            "Hidden",
+            "NotScriptable"
+          ],
           "Kind": {
             "Canonical": {
               "Serialization": "Serializes"
@@ -11453,7 +12013,25 @@
           "DataType": {
             "Value": "Int64"
           },
-          "Tags": [],
+          "Tags": [
+            "NotReplicated"
+          ],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "DoesNotSerialize"
+            }
+          }
+        },
+        "ClassicTShirtOverrideStorage": {
+          "Name": "ClassicTShirtOverrideStorage",
+          "Scriptability": "None",
+          "DataType": {
+            "Value": "Int64"
+          },
+          "Tags": [
+            "Hidden",
+            "NotScriptable"
+          ],
           "Kind": {
             "Canonical": {
               "Serialization": "Serializes"
@@ -11854,7 +12432,25 @@
           "DataType": {
             "Value": "Int64"
           },
-          "Tags": [],
+          "Tags": [
+            "NotReplicated"
+          ],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "DoesNotSerialize"
+            }
+          }
+        },
+        "DressSkirtAccessoryOverrideStorage": {
+          "Name": "DressSkirtAccessoryOverrideStorage",
+          "Scriptability": "None",
+          "DataType": {
+            "Value": "Int64"
+          },
+          "Tags": [
+            "Hidden",
+            "NotScriptable"
+          ],
           "Kind": {
             "Canonical": {
               "Serialization": "Serializes"
@@ -11867,7 +12463,25 @@
           "DataType": {
             "Value": "Int64"
           },
-          "Tags": [],
+          "Tags": [
+            "NotReplicated"
+          ],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "DoesNotSerialize"
+            }
+          }
+        },
+        "JacketAccessoryOverrideStorage": {
+          "Name": "JacketAccessoryOverrideStorage",
+          "Scriptability": "None",
+          "DataType": {
+            "Value": "Int64"
+          },
+          "Tags": [
+            "Hidden",
+            "NotScriptable"
+          ],
           "Kind": {
             "Canonical": {
               "Serialization": "Serializes"
@@ -11880,7 +12494,25 @@
           "DataType": {
             "Value": "Int64"
           },
-          "Tags": [],
+          "Tags": [
+            "NotReplicated"
+          ],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "DoesNotSerialize"
+            }
+          }
+        },
+        "LeftShoeAccessoryOverrideStorage": {
+          "Name": "LeftShoeAccessoryOverrideStorage",
+          "Scriptability": "None",
+          "DataType": {
+            "Value": "Int64"
+          },
+          "Tags": [
+            "Hidden",
+            "NotScriptable"
+          ],
           "Kind": {
             "Canonical": {
               "Serialization": "Serializes"
@@ -11906,7 +12538,25 @@
           "DataType": {
             "Value": "Int64"
           },
-          "Tags": [],
+          "Tags": [
+            "NotReplicated"
+          ],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "DoesNotSerialize"
+            }
+          }
+        },
+        "PantsAccessoryOverrideStorage": {
+          "Name": "PantsAccessoryOverrideStorage",
+          "Scriptability": "None",
+          "DataType": {
+            "Value": "Int64"
+          },
+          "Tags": [
+            "Hidden",
+            "NotScriptable"
+          ],
           "Kind": {
             "Canonical": {
               "Serialization": "Serializes"
@@ -11919,7 +12569,25 @@
           "DataType": {
             "Value": "Int64"
           },
-          "Tags": [],
+          "Tags": [
+            "NotReplicated"
+          ],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "DoesNotSerialize"
+            }
+          }
+        },
+        "RightShoeAccessoryOverrideStorage": {
+          "Name": "RightShoeAccessoryOverrideStorage",
+          "Scriptability": "None",
+          "DataType": {
+            "Value": "Int64"
+          },
+          "Tags": [
+            "Hidden",
+            "NotScriptable"
+          ],
           "Kind": {
             "Canonical": {
               "Serialization": "Serializes"
@@ -11932,7 +12600,25 @@
           "DataType": {
             "Value": "Int64"
           },
-          "Tags": [],
+          "Tags": [
+            "NotReplicated"
+          ],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "DoesNotSerialize"
+            }
+          }
+        },
+        "ShirtAccessoryOverrideStorage": {
+          "Name": "ShirtAccessoryOverrideStorage",
+          "Scriptability": "None",
+          "DataType": {
+            "Value": "Int64"
+          },
+          "Tags": [
+            "Hidden",
+            "NotScriptable"
+          ],
           "Kind": {
             "Canonical": {
               "Serialization": "Serializes"
@@ -11945,7 +12631,25 @@
           "DataType": {
             "Value": "Int64"
           },
-          "Tags": [],
+          "Tags": [
+            "NotReplicated"
+          ],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "DoesNotSerialize"
+            }
+          }
+        },
+        "ShortsAccessoryOverrideStorage": {
+          "Name": "ShortsAccessoryOverrideStorage",
+          "Scriptability": "None",
+          "DataType": {
+            "Value": "Int64"
+          },
+          "Tags": [
+            "Hidden",
+            "NotScriptable"
+          ],
           "Kind": {
             "Canonical": {
               "Serialization": "Serializes"
@@ -11958,7 +12662,25 @@
           "DataType": {
             "Value": "Int64"
           },
-          "Tags": [],
+          "Tags": [
+            "NotReplicated"
+          ],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "DoesNotSerialize"
+            }
+          }
+        },
+        "SweaterAccessoryOverrideStorage": {
+          "Name": "SweaterAccessoryOverrideStorage",
+          "Scriptability": "None",
+          "DataType": {
+            "Value": "Int64"
+          },
+          "Tags": [
+            "Hidden",
+            "NotScriptable"
+          ],
           "Kind": {
             "Canonical": {
               "Serialization": "Serializes"
@@ -11971,7 +12693,25 @@
           "DataType": {
             "Value": "Int64"
           },
-          "Tags": [],
+          "Tags": [
+            "NotReplicated"
+          ],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "DoesNotSerialize"
+            }
+          }
+        },
+        "TShirtAccessoryOverrideStorage": {
+          "Name": "TShirtAccessoryOverrideStorage",
+          "Scriptability": "None",
+          "DataType": {
+            "Value": "Int64"
+          },
+          "Tags": [
+            "Hidden",
+            "NotScriptable"
+          ],
           "Kind": {
             "Canonical": {
               "Serialization": "Serializes"
@@ -11989,13 +12729,13 @@
         "Capabilities": {
           "SecurityCapabilities": 0
         },
-        "ClassicPantsOverride": {
+        "ClassicPantsOverrideStorage": {
           "Int64": -1
         },
-        "ClassicShirtOverride": {
+        "ClassicShirtOverrideStorage": {
           "Int64": -1
         },
-        "ClassicTShirtOverride": {
+        "ClassicTShirtOverrideStorage": {
           "Int64": -1
         },
         "ClothingMode": {
@@ -12076,16 +12816,16 @@
         "CustomTShirtAccessoryId": {
           "Int64": 0
         },
-        "DressSkirtAccessoryOverride": {
+        "DressSkirtAccessoryOverrideStorage": {
           "Int64": -1
         },
         "HistoryId": {
           "UniqueId": "00000000000000000000000000000000"
         },
-        "JacketAccessoryOverride": {
+        "JacketAccessoryOverrideStorage": {
           "Int64": -1
         },
-        "LeftShoeAccessoryOverride": {
+        "LeftShoeAccessoryOverrideStorage": {
           "Int64": -1
         },
         "LimitBounds": {
@@ -12095,10 +12835,10 @@
             0.0
           ]
         },
-        "PantsAccessoryOverride": {
+        "PantsAccessoryOverrideStorage": {
           "Int64": -1
         },
-        "RightShoeAccessoryOverride": {
+        "RightShoeAccessoryOverrideStorage": {
           "Int64": -1
         },
         "Sandboxed": {
@@ -12107,19 +12847,19 @@
         "SerializedOverrides": {
           "BinaryString": ""
         },
-        "ShirtAccessoryOverride": {
+        "ShirtAccessoryOverrideStorage": {
           "Int64": -1
         },
-        "ShortsAccessoryOverride": {
+        "ShortsAccessoryOverrideStorage": {
           "Int64": -1
         },
         "SourceAssetId": {
           "Int64": -1
         },
-        "SweaterAccessoryOverride": {
+        "SweaterAccessoryOverrideStorage": {
           "Int64": -1
         },
-        "TShirtAccessoryOverride": {
+        "TShirtAccessoryOverrideStorage": {
           "Int64": -1
         },
         "Tags": {
@@ -23483,6 +24223,61 @@
         }
       }
     },
+    "CustomFaceControls": {
+      "Name": "CustomFaceControls",
+      "Tags": [],
+      "Superclass": "FaceControls",
+      "Properties": {
+        "CustomControlNames": {
+          "Name": "CustomControlNames",
+          "Scriptability": "None",
+          "DataType": {
+            "Value": "String"
+          },
+          "Tags": [],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "Serializes"
+            }
+          }
+        }
+      },
+      "DefaultProperties": {
+        "Archivable": {
+          "Bool": true
+        },
+        "Attributes": {
+          "Attributes": {}
+        },
+        "Capabilities": {
+          "SecurityCapabilities": 0
+        },
+        "CustomControlNames": {
+          "String": ""
+        },
+        "HistoryId": {
+          "UniqueId": "00000000000000000000000000000000"
+        },
+        "InternalOverrideFACSData": {
+          "BinaryString": ""
+        },
+        "Sandboxed": {
+          "Bool": false
+        },
+        "SerializedOverrides": {
+          "BinaryString": ""
+        },
+        "SourceAssetId": {
+          "Int64": -1
+        },
+        "Tags": {
+          "Tags": []
+        },
+        "UniqueId": {
+          "UniqueId": "00000000000000000000000000000000"
+        }
+      }
+    },
     "CustomLog": {
       "Name": "CustomLog",
       "Tags": [
@@ -24558,6 +25353,27 @@
           }
         }
       },
+      "DefaultProperties": {
+        "Archivable": {
+          "Bool": true
+        },
+        "HistoryId": {
+          "UniqueId": "00000000000000000000000000000000"
+        },
+        "UniqueId": {
+          "UniqueId": "00000000000000000000000000000000"
+        }
+      }
+    },
+    "DataModelChangeLogService": {
+      "Name": "DataModelChangeLogService",
+      "Tags": [
+        "NotCreatable",
+        "NotReplicated",
+        "Service"
+      ],
+      "Superclass": "Instance",
+      "Properties": {},
       "DefaultProperties": {
         "Archivable": {
           "Bool": true
@@ -28870,7 +29686,7 @@
         "Orientation": {
           "Vector3": [
             -0.0,
-            179.99998,
+            180.0,
             90.0
           ]
         },
@@ -32341,6 +33157,9 @@
         "SlimHash": {
           "SharedString": ""
         },
+        "SlimNormalizationData": {
+          "SharedString": ""
+        },
         "SourceAssetId": {
           "Int64": -1
         },
@@ -33805,7 +34624,7 @@
           "Name": "ConversationId",
           "Scriptability": "None",
           "DataType": {
-            "Value": "Int64"
+            "Value": "String"
           },
           "Tags": [
             "NotReplicated",
@@ -38263,6 +39082,9 @@
           "BinaryString": ""
         },
         "SlimHash": {
+          "SharedString": ""
+        },
+        "SlimNormalizationData": {
           "SharedString": ""
         },
         "SourceAssetId": {
@@ -44839,6 +45661,23 @@
             }
           }
         },
+        "ReleasedThresholdStorage": {
+          "Name": "ReleasedThresholdStorage",
+          "Scriptability": "None",
+          "DataType": {
+            "Value": "Float32"
+          },
+          "Tags": [
+            "Hidden",
+            "NotReplicated",
+            "NotScriptable"
+          ],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "DoesNotSerialize"
+            }
+          }
+        },
         "ResponseCurve": {
           "Name": "ResponseCurve",
           "Scriptability": "ReadWrite",
@@ -48700,6 +49539,22 @@
           "Scriptability": "None",
           "DataType": {
             "Value": "Bool"
+          },
+          "Tags": [
+            "Hidden",
+            "NotScriptable"
+          ],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "DoesNotSerialize"
+            }
+          }
+        },
+        "NormalizationScale": {
+          "Name": "NormalizationScale",
+          "Scriptability": "None",
+          "DataType": {
+            "Value": "Vector3"
           },
           "Tags": [
             "Hidden",
@@ -52749,6 +53604,23 @@
             }
           }
         },
+        "SlimNormalizationData": {
+          "Name": "SlimNormalizationData",
+          "Scriptability": "None",
+          "DataType": {
+            "Value": "SharedString"
+          },
+          "Tags": [
+            "Hidden",
+            "NotReplicated",
+            "NotScriptable"
+          ],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "Serializes"
+            }
+          }
+        },
         "WorldPivot": {
           "Name": "WorldPivot",
           "Scriptability": "ReadWrite",
@@ -52852,6 +53724,9 @@
           "BinaryString": ""
         },
         "SlimHash": {
+          "SharedString": ""
+        },
+        "SlimNormalizationData": {
           "SharedString": ""
         },
         "SourceAssetId": {
@@ -53723,6 +54598,132 @@
           }
         }
       },
+      "DefaultProperties": {
+        "Archivable": {
+          "Bool": true
+        },
+        "HistoryId": {
+          "UniqueId": "00000000000000000000000000000000"
+        },
+        "UniqueId": {
+          "UniqueId": "00000000000000000000000000000000"
+        }
+      }
+    },
+    "NavigationGenerator": {
+      "Name": "NavigationGenerator",
+      "Tags": [],
+      "Superclass": "Instance",
+      "Properties": {},
+      "DefaultProperties": {
+        "Archivable": {
+          "Bool": true
+        },
+        "Attributes": {
+          "Attributes": {}
+        },
+        "Capabilities": {
+          "SecurityCapabilities": 0
+        },
+        "HistoryId": {
+          "UniqueId": "00000000000000000000000000000000"
+        },
+        "Sandboxed": {
+          "Bool": false
+        },
+        "SerializedOverrides": {
+          "BinaryString": ""
+        },
+        "SourceAssetId": {
+          "Int64": -1
+        },
+        "Tags": {
+          "Tags": []
+        },
+        "UniqueId": {
+          "UniqueId": "00000000000000000000000000000000"
+        }
+      }
+    },
+    "NavigationLink": {
+      "Name": "NavigationLink",
+      "Tags": [],
+      "Superclass": "Instance",
+      "Properties": {},
+      "DefaultProperties": {
+        "Archivable": {
+          "Bool": true
+        },
+        "Attributes": {
+          "Attributes": {}
+        },
+        "Capabilities": {
+          "SecurityCapabilities": 0
+        },
+        "HistoryId": {
+          "UniqueId": "00000000000000000000000000000000"
+        },
+        "Sandboxed": {
+          "Bool": false
+        },
+        "SerializedOverrides": {
+          "BinaryString": ""
+        },
+        "SourceAssetId": {
+          "Int64": -1
+        },
+        "Tags": {
+          "Tags": []
+        },
+        "UniqueId": {
+          "UniqueId": "00000000000000000000000000000000"
+        }
+      }
+    },
+    "NavigationModifier": {
+      "Name": "NavigationModifier",
+      "Tags": [],
+      "Superclass": "Instance",
+      "Properties": {},
+      "DefaultProperties": {
+        "Archivable": {
+          "Bool": true
+        },
+        "Attributes": {
+          "Attributes": {}
+        },
+        "Capabilities": {
+          "SecurityCapabilities": 0
+        },
+        "HistoryId": {
+          "UniqueId": "00000000000000000000000000000000"
+        },
+        "Sandboxed": {
+          "Bool": false
+        },
+        "SerializedOverrides": {
+          "BinaryString": ""
+        },
+        "SourceAssetId": {
+          "Int64": -1
+        },
+        "Tags": {
+          "Tags": []
+        },
+        "UniqueId": {
+          "UniqueId": "00000000000000000000000000000000"
+        }
+      }
+    },
+    "NavigationService": {
+      "Name": "NavigationService",
+      "Tags": [
+        "NotCreatable",
+        "NotReplicated",
+        "Service"
+      ],
+      "Superclass": "Instance",
+      "Properties": {},
       "DefaultProperties": {
         "Archivable": {
           "Bool": true
@@ -56860,6 +57861,32 @@
             }
           }
         },
+        "AlphaErosion": {
+          "Name": "AlphaErosion",
+          "Scriptability": "ReadWrite",
+          "DataType": {
+            "Value": "NumberSequence"
+          },
+          "Tags": [],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "Serializes"
+            }
+          }
+        },
+        "BaseWarpStrength": {
+          "Name": "BaseWarpStrength",
+          "Scriptability": "ReadWrite",
+          "DataType": {
+            "Value": "NumberSequence"
+          },
+          "Tags": [],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "Serializes"
+            }
+          }
+        },
         "Brightness": {
           "Name": "Brightness",
           "Scriptability": "ReadWrite",
@@ -56878,6 +57905,123 @@
           "Scriptability": "ReadWrite",
           "DataType": {
             "Value": "ColorSequence"
+          },
+          "Tags": [],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "Serializes"
+            }
+          }
+        },
+        "DetailContent": {
+          "Name": "DetailContent",
+          "Scriptability": "ReadWrite",
+          "DataType": {
+            "Value": "Content"
+          },
+          "Tags": [],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "Serializes"
+            }
+          }
+        },
+        "DetailEnabled": {
+          "Name": "DetailEnabled",
+          "Scriptability": "ReadWrite",
+          "DataType": {
+            "Value": "Bool"
+          },
+          "Tags": [],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "Serializes"
+            }
+          }
+        },
+        "DetailRotSpeed": {
+          "Name": "DetailRotSpeed",
+          "Scriptability": "ReadWrite",
+          "DataType": {
+            "Value": "NumberRange"
+          },
+          "Tags": [],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "Serializes"
+            }
+          }
+        },
+        "DetailRotation": {
+          "Name": "DetailRotation",
+          "Scriptability": "ReadWrite",
+          "DataType": {
+            "Value": "NumberRange"
+          },
+          "Tags": [],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "Serializes"
+            }
+          }
+        },
+        "DetailScrollSpeedX": {
+          "Name": "DetailScrollSpeedX",
+          "Scriptability": "ReadWrite",
+          "DataType": {
+            "Value": "NumberSequence"
+          },
+          "Tags": [],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "Serializes"
+            }
+          }
+        },
+        "DetailScrollSpeedY": {
+          "Name": "DetailScrollSpeedY",
+          "Scriptability": "ReadWrite",
+          "DataType": {
+            "Value": "NumberSequence"
+          },
+          "Tags": [],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "Serializes"
+            }
+          }
+        },
+        "DetailSize": {
+          "Name": "DetailSize",
+          "Scriptability": "ReadWrite",
+          "DataType": {
+            "Value": "NumberSequence"
+          },
+          "Tags": [],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "Serializes"
+            }
+          }
+        },
+        "DetailSquash": {
+          "Name": "DetailSquash",
+          "Scriptability": "ReadWrite",
+          "DataType": {
+            "Value": "NumberSequence"
+          },
+          "Tags": [],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "Serializes"
+            }
+          }
+        },
+        "DetailWarpStrength": {
+          "Name": "DetailWarpStrength",
+          "Scriptability": "ReadWrite",
+          "DataType": {
+            "Value": "NumberSequence"
           },
           "Tags": [],
           "Kind": {
@@ -57339,6 +58483,110 @@
             }
           }
         },
+        "WarpContent": {
+          "Name": "WarpContent",
+          "Scriptability": "ReadWrite",
+          "DataType": {
+            "Value": "Content"
+          },
+          "Tags": [],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "Serializes"
+            }
+          }
+        },
+        "WarpEnabled": {
+          "Name": "WarpEnabled",
+          "Scriptability": "ReadWrite",
+          "DataType": {
+            "Value": "Bool"
+          },
+          "Tags": [],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "Serializes"
+            }
+          }
+        },
+        "WarpRotSpeed": {
+          "Name": "WarpRotSpeed",
+          "Scriptability": "ReadWrite",
+          "DataType": {
+            "Value": "NumberRange"
+          },
+          "Tags": [],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "Serializes"
+            }
+          }
+        },
+        "WarpRotation": {
+          "Name": "WarpRotation",
+          "Scriptability": "ReadWrite",
+          "DataType": {
+            "Value": "NumberRange"
+          },
+          "Tags": [],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "Serializes"
+            }
+          }
+        },
+        "WarpScrollSpeedX": {
+          "Name": "WarpScrollSpeedX",
+          "Scriptability": "ReadWrite",
+          "DataType": {
+            "Value": "NumberSequence"
+          },
+          "Tags": [],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "Serializes"
+            }
+          }
+        },
+        "WarpScrollSpeedY": {
+          "Name": "WarpScrollSpeedY",
+          "Scriptability": "ReadWrite",
+          "DataType": {
+            "Value": "NumberSequence"
+          },
+          "Tags": [],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "Serializes"
+            }
+          }
+        },
+        "WarpSize": {
+          "Name": "WarpSize",
+          "Scriptability": "ReadWrite",
+          "DataType": {
+            "Value": "NumberSequence"
+          },
+          "Tags": [],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "Serializes"
+            }
+          }
+        },
+        "WarpSquash": {
+          "Name": "WarpSquash",
+          "Scriptability": "ReadWrite",
+          "DataType": {
+            "Value": "NumberSequence"
+          },
+          "Tags": [],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "Serializes"
+            }
+          }
+        },
         "WindAffectsDrag": {
           "Name": "WindAffectsDrag",
           "Scriptability": "ReadWrite",
@@ -57374,11 +58622,43 @@
             0.0
           ]
         },
+        "AlphaErosion": {
+          "NumberSequence": {
+            "keypoints": [
+              {
+                "time": 0.0,
+                "value": 0.0,
+                "envelope": 0.0
+              },
+              {
+                "time": 1.0,
+                "value": 0.0,
+                "envelope": 0.0
+              }
+            ]
+          }
+        },
         "Archivable": {
           "Bool": true
         },
         "Attributes": {
           "Attributes": {}
+        },
+        "BaseWarpStrength": {
+          "NumberSequence": {
+            "keypoints": [
+              {
+                "time": 0.0,
+                "value": 1.0,
+                "envelope": 0.0
+              },
+              {
+                "time": 1.0,
+                "value": 1.0,
+                "envelope": 0.0
+              }
+            ]
+          }
         },
         "Brightness": {
           "Float32": 1.0
@@ -57404,6 +58684,106 @@
                   1.0,
                   1.0
                 ]
+              }
+            ]
+          }
+        },
+        "DetailContent": {
+          "Content": {
+            "Uri": "rbxassetid://122825750317644"
+          }
+        },
+        "DetailEnabled": {
+          "Bool": false
+        },
+        "DetailRotSpeed": {
+          "NumberRange": [
+            0.0,
+            0.0
+          ]
+        },
+        "DetailRotation": {
+          "NumberRange": [
+            0.0,
+            0.0
+          ]
+        },
+        "DetailScrollSpeedX": {
+          "NumberSequence": {
+            "keypoints": [
+              {
+                "time": 0.0,
+                "value": 0.0,
+                "envelope": 0.0
+              },
+              {
+                "time": 1.0,
+                "value": 0.0,
+                "envelope": 0.0
+              }
+            ]
+          }
+        },
+        "DetailScrollSpeedY": {
+          "NumberSequence": {
+            "keypoints": [
+              {
+                "time": 0.0,
+                "value": 0.0,
+                "envelope": 0.0
+              },
+              {
+                "time": 1.0,
+                "value": 0.0,
+                "envelope": 0.0
+              }
+            ]
+          }
+        },
+        "DetailSize": {
+          "NumberSequence": {
+            "keypoints": [
+              {
+                "time": 0.0,
+                "value": 1.0,
+                "envelope": 0.0
+              },
+              {
+                "time": 1.0,
+                "value": 1.0,
+                "envelope": 0.0
+              }
+            ]
+          }
+        },
+        "DetailSquash": {
+          "NumberSequence": {
+            "keypoints": [
+              {
+                "time": 0.0,
+                "value": 0.0,
+                "envelope": 0.0
+              },
+              {
+                "time": 1.0,
+                "value": 0.0,
+                "envelope": 0.0
+              }
+            ]
+          }
+        },
+        "DetailWarpStrength": {
+          "NumberSequence": {
+            "keypoints": [
+              {
+                "time": 0.0,
+                "value": 1.0,
+                "envelope": 0.0
+              },
+              {
+                "time": 1.0,
+                "value": 1.0,
+                "envelope": 0.0
               }
             ]
           }
@@ -57578,6 +58958,90 @@
         "VelocityInheritance": {
           "Float32": 0.0
         },
+        "WarpContent": {
+          "Content": {
+            "Uri": "rbxassetid://109051681185542"
+          }
+        },
+        "WarpEnabled": {
+          "Bool": false
+        },
+        "WarpRotSpeed": {
+          "NumberRange": [
+            0.0,
+            0.0
+          ]
+        },
+        "WarpRotation": {
+          "NumberRange": [
+            0.0,
+            0.0
+          ]
+        },
+        "WarpScrollSpeedX": {
+          "NumberSequence": {
+            "keypoints": [
+              {
+                "time": 0.0,
+                "value": 0.0,
+                "envelope": 0.0
+              },
+              {
+                "time": 1.0,
+                "value": 0.0,
+                "envelope": 0.0
+              }
+            ]
+          }
+        },
+        "WarpScrollSpeedY": {
+          "NumberSequence": {
+            "keypoints": [
+              {
+                "time": 0.0,
+                "value": 0.0,
+                "envelope": 0.0
+              },
+              {
+                "time": 1.0,
+                "value": 0.0,
+                "envelope": 0.0
+              }
+            ]
+          }
+        },
+        "WarpSize": {
+          "NumberSequence": {
+            "keypoints": [
+              {
+                "time": 0.0,
+                "value": 1.0,
+                "envelope": 0.0
+              },
+              {
+                "time": 1.0,
+                "value": 1.0,
+                "envelope": 0.0
+              }
+            ]
+          }
+        },
+        "WarpSquash": {
+          "NumberSequence": {
+            "keypoints": [
+              {
+                "time": 0.0,
+                "value": 0.0,
+                "envelope": 0.0
+              },
+              {
+                "time": 1.0,
+                "value": 0.0,
+                "envelope": 0.0
+              }
+            ]
+          }
+        },
         "WindAffectsDrag": {
           "Bool": false
         },
@@ -57600,6 +59064,36 @@
             "Value": "Vector2"
           },
           "Tags": [],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "Serializes"
+            }
+          }
+        },
+        "AlphaErosion": {
+          "Name": "AlphaErosion",
+          "Scriptability": "ReadWrite",
+          "DataType": {
+            "Value": "NumberSequence"
+          },
+          "Tags": [
+            "NotBrowsable"
+          ],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "Serializes"
+            }
+          }
+        },
+        "BaseWarpStrength": {
+          "Name": "BaseWarpStrength",
+          "Scriptability": "ReadWrite",
+          "DataType": {
+            "Value": "NumberSequence"
+          },
+          "Tags": [
+            "NotBrowsable"
+          ],
           "Kind": {
             "Canonical": {
               "Serialization": "Serializes"
@@ -57639,6 +59133,141 @@
             "Value": "ColorSequence"
           },
           "Tags": [],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "Serializes"
+            }
+          }
+        },
+        "DetailContent": {
+          "Name": "DetailContent",
+          "Scriptability": "ReadWrite",
+          "DataType": {
+            "Value": "Content"
+          },
+          "Tags": [
+            "NotBrowsable"
+          ],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "Serializes"
+            }
+          }
+        },
+        "DetailEnabled": {
+          "Name": "DetailEnabled",
+          "Scriptability": "ReadWrite",
+          "DataType": {
+            "Value": "Bool"
+          },
+          "Tags": [
+            "NotBrowsable"
+          ],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "Serializes"
+            }
+          }
+        },
+        "DetailRotSpeed": {
+          "Name": "DetailRotSpeed",
+          "Scriptability": "ReadWrite",
+          "DataType": {
+            "Value": "NumberRange"
+          },
+          "Tags": [
+            "NotBrowsable"
+          ],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "Serializes"
+            }
+          }
+        },
+        "DetailRotation": {
+          "Name": "DetailRotation",
+          "Scriptability": "ReadWrite",
+          "DataType": {
+            "Value": "NumberRange"
+          },
+          "Tags": [
+            "NotBrowsable"
+          ],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "Serializes"
+            }
+          }
+        },
+        "DetailScrollSpeedX": {
+          "Name": "DetailScrollSpeedX",
+          "Scriptability": "ReadWrite",
+          "DataType": {
+            "Value": "NumberSequence"
+          },
+          "Tags": [
+            "NotBrowsable"
+          ],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "Serializes"
+            }
+          }
+        },
+        "DetailScrollSpeedY": {
+          "Name": "DetailScrollSpeedY",
+          "Scriptability": "ReadWrite",
+          "DataType": {
+            "Value": "NumberSequence"
+          },
+          "Tags": [
+            "NotBrowsable"
+          ],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "Serializes"
+            }
+          }
+        },
+        "DetailSize": {
+          "Name": "DetailSize",
+          "Scriptability": "ReadWrite",
+          "DataType": {
+            "Value": "NumberSequence"
+          },
+          "Tags": [
+            "NotBrowsable"
+          ],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "Serializes"
+            }
+          }
+        },
+        "DetailSquash": {
+          "Name": "DetailSquash",
+          "Scriptability": "ReadWrite",
+          "DataType": {
+            "Value": "NumberSequence"
+          },
+          "Tags": [
+            "NotBrowsable"
+          ],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "Serializes"
+            }
+          }
+        },
+        "DetailWarpStrength": {
+          "Name": "DetailWarpStrength",
+          "Scriptability": "ReadWrite",
+          "DataType": {
+            "Value": "NumberSequence"
+          },
+          "Tags": [
+            "NotBrowsable"
+          ],
           "Kind": {
             "Canonical": {
               "Serialization": "Serializes"
@@ -57983,6 +59612,126 @@
             }
           }
         },
+        "WarpContent": {
+          "Name": "WarpContent",
+          "Scriptability": "ReadWrite",
+          "DataType": {
+            "Value": "Content"
+          },
+          "Tags": [
+            "NotBrowsable"
+          ],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "Serializes"
+            }
+          }
+        },
+        "WarpEnabled": {
+          "Name": "WarpEnabled",
+          "Scriptability": "ReadWrite",
+          "DataType": {
+            "Value": "Bool"
+          },
+          "Tags": [
+            "NotBrowsable"
+          ],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "Serializes"
+            }
+          }
+        },
+        "WarpRotSpeed": {
+          "Name": "WarpRotSpeed",
+          "Scriptability": "ReadWrite",
+          "DataType": {
+            "Value": "NumberRange"
+          },
+          "Tags": [
+            "NotBrowsable"
+          ],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "Serializes"
+            }
+          }
+        },
+        "WarpRotation": {
+          "Name": "WarpRotation",
+          "Scriptability": "ReadWrite",
+          "DataType": {
+            "Value": "NumberRange"
+          },
+          "Tags": [
+            "NotBrowsable"
+          ],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "Serializes"
+            }
+          }
+        },
+        "WarpScrollSpeedX": {
+          "Name": "WarpScrollSpeedX",
+          "Scriptability": "ReadWrite",
+          "DataType": {
+            "Value": "NumberSequence"
+          },
+          "Tags": [
+            "NotBrowsable"
+          ],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "Serializes"
+            }
+          }
+        },
+        "WarpScrollSpeedY": {
+          "Name": "WarpScrollSpeedY",
+          "Scriptability": "ReadWrite",
+          "DataType": {
+            "Value": "NumberSequence"
+          },
+          "Tags": [
+            "NotBrowsable"
+          ],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "Serializes"
+            }
+          }
+        },
+        "WarpSize": {
+          "Name": "WarpSize",
+          "Scriptability": "ReadWrite",
+          "DataType": {
+            "Value": "NumberSequence"
+          },
+          "Tags": [
+            "NotBrowsable"
+          ],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "Serializes"
+            }
+          }
+        },
+        "WarpSquash": {
+          "Name": "WarpSquash",
+          "Scriptability": "ReadWrite",
+          "DataType": {
+            "Value": "NumberSequence"
+          },
+          "Tags": [
+            "NotBrowsable"
+          ],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "Serializes"
+            }
+          }
+        },
         "ZIndex": {
           "Name": "ZIndex",
           "Scriptability": "ReadWrite",
@@ -58004,11 +59753,43 @@
             0.0
           ]
         },
+        "AlphaErosion": {
+          "NumberSequence": {
+            "keypoints": [
+              {
+                "time": 0.0,
+                "value": 0.0,
+                "envelope": 0.0
+              },
+              {
+                "time": 1.0,
+                "value": 0.0,
+                "envelope": 0.0
+              }
+            ]
+          }
+        },
         "Archivable": {
           "Bool": true
         },
         "Attributes": {
           "Attributes": {}
+        },
+        "BaseWarpStrength": {
+          "NumberSequence": {
+            "keypoints": [
+              {
+                "time": 0.0,
+                "value": 1.0,
+                "envelope": 0.0
+              },
+              {
+                "time": 1.0,
+                "value": 1.0,
+                "envelope": 0.0
+              }
+            ]
+          }
         },
         "Blend": {
           "Float32": 0.0
@@ -58037,6 +59818,106 @@
                   1.0,
                   1.0
                 ]
+              }
+            ]
+          }
+        },
+        "DetailContent": {
+          "Content": {
+            "Uri": "rbxassetid://122825750317644"
+          }
+        },
+        "DetailEnabled": {
+          "Bool": false
+        },
+        "DetailRotSpeed": {
+          "NumberRange": [
+            0.0,
+            0.0
+          ]
+        },
+        "DetailRotation": {
+          "NumberRange": [
+            0.0,
+            0.0
+          ]
+        },
+        "DetailScrollSpeedX": {
+          "NumberSequence": {
+            "keypoints": [
+              {
+                "time": 0.0,
+                "value": 0.0,
+                "envelope": 0.0
+              },
+              {
+                "time": 1.0,
+                "value": 0.0,
+                "envelope": 0.0
+              }
+            ]
+          }
+        },
+        "DetailScrollSpeedY": {
+          "NumberSequence": {
+            "keypoints": [
+              {
+                "time": 0.0,
+                "value": 0.0,
+                "envelope": 0.0
+              },
+              {
+                "time": 1.0,
+                "value": 0.0,
+                "envelope": 0.0
+              }
+            ]
+          }
+        },
+        "DetailSize": {
+          "NumberSequence": {
+            "keypoints": [
+              {
+                "time": 0.0,
+                "value": 1.0,
+                "envelope": 0.0
+              },
+              {
+                "time": 1.0,
+                "value": 1.0,
+                "envelope": 0.0
+              }
+            ]
+          }
+        },
+        "DetailSquash": {
+          "NumberSequence": {
+            "keypoints": [
+              {
+                "time": 0.0,
+                "value": 0.0,
+                "envelope": 0.0
+              },
+              {
+                "time": 1.0,
+                "value": 0.0,
+                "envelope": 0.0
+              }
+            ]
+          }
+        },
+        "DetailWarpStrength": {
+          "NumberSequence": {
+            "keypoints": [
+              {
+                "time": 0.0,
+                "value": 1.0,
+                "envelope": 0.0
+              },
+              {
+                "time": 1.0,
+                "value": 1.0,
+                "envelope": 0.0
               }
             ]
           }
@@ -58198,6 +60079,90 @@
         },
         "UniqueId": {
           "UniqueId": "00000000000000000000000000000000"
+        },
+        "WarpContent": {
+          "Content": {
+            "Uri": "rbxassetid://109051681185542"
+          }
+        },
+        "WarpEnabled": {
+          "Bool": false
+        },
+        "WarpRotSpeed": {
+          "NumberRange": [
+            0.0,
+            0.0
+          ]
+        },
+        "WarpRotation": {
+          "NumberRange": [
+            0.0,
+            0.0
+          ]
+        },
+        "WarpScrollSpeedX": {
+          "NumberSequence": {
+            "keypoints": [
+              {
+                "time": 0.0,
+                "value": 0.0,
+                "envelope": 0.0
+              },
+              {
+                "time": 1.0,
+                "value": 0.0,
+                "envelope": 0.0
+              }
+            ]
+          }
+        },
+        "WarpScrollSpeedY": {
+          "NumberSequence": {
+            "keypoints": [
+              {
+                "time": 0.0,
+                "value": 0.0,
+                "envelope": 0.0
+              },
+              {
+                "time": 1.0,
+                "value": 0.0,
+                "envelope": 0.0
+              }
+            ]
+          }
+        },
+        "WarpSize": {
+          "NumberSequence": {
+            "keypoints": [
+              {
+                "time": 0.0,
+                "value": 1.0,
+                "envelope": 0.0
+              },
+              {
+                "time": 1.0,
+                "value": 1.0,
+                "envelope": 0.0
+              }
+            ]
+          }
+        },
+        "WarpSquash": {
+          "NumberSequence": {
+            "keypoints": [
+              {
+                "time": 0.0,
+                "value": 0.0,
+                "envelope": 0.0
+              },
+              {
+                "time": 1.0,
+                "value": 0.0,
+                "envelope": 0.0
+              }
+            ]
+          }
         },
         "ZIndex": {
           "Int32": 1
@@ -63553,6 +65518,9 @@
         "SlimHash": {
           "SharedString": ""
         },
+        "SlimNormalizationData": {
+          "SharedString": ""
+        },
         "SourceAssetId": {
           "Int64": -1
         },
@@ -64214,6 +66182,75 @@
           "Tags": [
             "Hidden",
             "NotReplicated"
+          ],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "DoesNotSerialize"
+            }
+          }
+        }
+      },
+      "DefaultProperties": {
+        "Archivable": {
+          "Bool": true
+        },
+        "HistoryId": {
+          "UniqueId": "00000000000000000000000000000000"
+        },
+        "UniqueId": {
+          "UniqueId": "00000000000000000000000000000000"
+        }
+      }
+    },
+    "QueueMessage": {
+      "Name": "QueueMessage",
+      "Tags": [
+        "NotCreatable",
+        "NotReplicated"
+      ],
+      "Superclass": "Instance",
+      "Properties": {
+        "Id": {
+          "Name": "Id",
+          "Scriptability": "Read",
+          "DataType": {
+            "Value": "String"
+          },
+          "Tags": [
+            "NotReplicated",
+            "ReadOnly"
+          ],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "DoesNotSerialize"
+            }
+          }
+        },
+        "Key": {
+          "Name": "Key",
+          "Scriptability": "Read",
+          "DataType": {
+            "Value": "String"
+          },
+          "Tags": [
+            "NotReplicated",
+            "ReadOnly"
+          ],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "DoesNotSerialize"
+            }
+          }
+        },
+        "PublishedAt": {
+          "Name": "PublishedAt",
+          "Scriptability": "Read",
+          "DataType": {
+            "Value": "Int64"
+          },
+          "Tags": [
+            "NotReplicated",
+            "ReadOnly"
           ],
           "Kind": {
             "Canonical": {
@@ -69297,6 +71334,27 @@
     },
     "ScriptDebuggerService": {
       "Name": "ScriptDebuggerService",
+      "Tags": [
+        "NotCreatable",
+        "NotReplicated",
+        "Service"
+      ],
+      "Superclass": "Instance",
+      "Properties": {},
+      "DefaultProperties": {
+        "Archivable": {
+          "Bool": true
+        },
+        "HistoryId": {
+          "UniqueId": "00000000000000000000000000000000"
+        },
+        "UniqueId": {
+          "UniqueId": "00000000000000000000000000000000"
+        }
+      }
+    },
+    "ScriptDiagnosticsService": {
+      "Name": "ScriptDiagnosticsService",
       "Tags": [
         "NotCreatable",
         "NotReplicated",
@@ -75678,6 +77736,19 @@
             }
           }
         },
+        "InteractionMode": {
+          "Name": "InteractionMode",
+          "Scriptability": "ReadWrite",
+          "DataType": {
+            "Enum": "UIInteractionMode"
+          },
+          "Tags": [],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "Serializes"
+            }
+          }
+        },
         "ProcessUserInput": {
           "Name": "ProcessUserInput",
           "Scriptability": "ReadWrite",
@@ -75811,6 +77882,9 @@
         },
         "HistoryId": {
           "UniqueId": "00000000000000000000000000000000"
+        },
+        "InteractionMode": {
+          "Enum": 0
         },
         "ResetPlayerGuiOnSpawn": {
           "Bool": true
@@ -87167,11 +89241,37 @@
             }
           }
         },
+        "DeliverMessage": {
+          "Name": "DeliverMessage",
+          "Scriptability": "ReadWrite",
+          "DataType": {
+            "Value": "Bool"
+          },
+          "Tags": [],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "Serializes"
+            }
+          }
+        },
         "Enabled": {
           "Name": "Enabled",
           "Scriptability": "ReadWrite",
           "DataType": {
             "Value": "Bool"
+          },
+          "Tags": [],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "Serializes"
+            }
+          }
+        },
+        "MatchMode": {
+          "Name": "MatchMode",
+          "Scriptability": "ReadWrite",
+          "DataType": {
+            "Enum": "TextChatCommandMatchMode"
           },
           "Tags": [],
           "Kind": {
@@ -87220,11 +89320,17 @@
         "Capabilities": {
           "SecurityCapabilities": 0
         },
+        "DeliverMessage": {
+          "Bool": false
+        },
         "Enabled": {
           "Bool": true
         },
         "HistoryId": {
           "UniqueId": "00000000000000000000000000000000"
+        },
+        "MatchMode": {
+          "Enum": 0
         },
         "PrimaryAlias": {
           "String": ""
@@ -89587,6 +91693,9 @@
           "BinaryString": ""
         },
         "SlimHash": {
+          "SharedString": ""
+        },
+        "SlimNormalizationData": {
           "SharedString": ""
         },
         "SourceAssetId": {
@@ -101296,21 +103405,6 @@
             }
           }
         },
-        "ReplicateInstanceDestroySetting": {
-          "Name": "ReplicateInstanceDestroySetting",
-          "Scriptability": "None",
-          "DataType": {
-            "Enum": "ReplicateInstanceDestroySetting"
-          },
-          "Tags": [
-            "NotScriptable"
-          ],
-          "Kind": {
-            "Canonical": {
-              "Serialization": "Serializes"
-            }
-          }
-        },
         "ReplicationFrequency": {
           "Name": "ReplicationFrequency",
           "Scriptability": "ReadWrite",
@@ -101913,9 +104007,6 @@
         "RenderingCacheOptimizations": {
           "Enum": 0
         },
-        "ReplicateInstanceDestroySetting": {
-          "Enum": 0
-        },
         "ReplicationFrequency": {
           "Enum": 0
         },
@@ -101944,6 +104035,9 @@
           "Float32": 1.0
         },
         "SlimHash": {
+          "SharedString": ""
+        },
+        "SlimNormalizationData": {
           "SharedString": ""
         },
         "SourceAssetId": {
@@ -102157,6 +104251,9 @@
           "Float32": 1.0
         },
         "SlimHash": {
+          "SharedString": ""
+        },
+        "SlimNormalizationData": {
           "SharedString": ""
         },
         "SourceAssetId": {
@@ -105234,6 +107331,7 @@
       "name": "DomainType",
       "items": {
         "Experience": 1,
+        "Global": 4,
         "Group": 2,
         "OAuth": 3
       }
@@ -106344,6 +108442,7 @@
       "name": "InputActionType",
       "items": {
         "Bool": 0,
+        "CFrame": 5,
         "Direction1D": 1,
         "Direction2D": 2,
         "Direction3D": 3,
@@ -106399,6 +108498,7 @@
         "Default": 0,
         "FeatureTileAd": 3,
         "HomeCarousel": 2,
+        "InterstitialAd": 4,
         "WatchPage": 1
       }
     },
@@ -106513,6 +108613,7 @@
         "Five": 53,
         "Four": 52,
         "G": 103,
+        "Gravity": 1075,
         "GreaterThan": 62,
         "H": 104,
         "Hash": 35,
@@ -106550,6 +108651,7 @@
         "LeftShift": 304,
         "LeftSuper": 311,
         "LessThan": 60,
+        "LinearAcceleration": 1070,
         "M": 109,
         "Menu": 319,
         "Minus": 45,
@@ -106577,6 +108679,8 @@
         "Percent": 37,
         "Period": 46,
         "Pipe": 124,
+        "PitchRate": 1062,
+        "PitchTilt": 1080,
         "Plus": 43,
         "Power": 320,
         "Print": 316,
@@ -106595,6 +108699,9 @@
         "RightParenthesis": 41,
         "RightShift": 303,
         "RightSuper": 312,
+        "RollRate": 1064,
+        "RollTilt": 1081,
+        "RotationRate": 1061,
         "S": 115,
         "ScrollLock": 302,
         "Semicolon": 59,
@@ -106602,6 +108709,7 @@
         "Six": 54,
         "Slash": 47,
         "Space": 32,
+        "SpatialOrientation": 1082,
         "SysReq": 317,
         "T": 116,
         "Tab": 9,
@@ -106727,6 +108835,7 @@
         "World95": 255,
         "X": 120,
         "Y": 121,
+        "YawRate": 1063,
         "Z": 122,
         "Zero": 48
       }
@@ -107175,17 +109284,13 @@
     "ModerationResultLabel": {
       "name": "ModerationResultLabel",
       "items": {
-        "ChildExploitation": 0,
-        "DiscriminationSlursAndHateSpeech": 4,
-        "IllegalAndRegulatedGoodsAndActivities": 8,
+        "Bullying": 11,
+        "Discrimination": 12,
+        "HighSeverity": 10,
         "Other": 100,
         "Profanity": 9,
-        "RealWorldSensitiveEvents": 5,
-        "RomanticAndSexualContent": 7,
-        "SuicideSelfInjuryAndHarmfulBehavior": 1,
-        "TerrorismAndViolentExtremism": 3,
-        "ThreatsBullyingAndHarassment": 2,
-        "ViolentContentAndGore": 6
+        "RomanticOrSexual": 14,
+        "Violence": 13
       }
     },
     "ModerationStatus": {
@@ -109380,6 +111485,14 @@
         "DefaultTextChannels": 1
       }
     },
+    "TextChatCommandMatchMode": {
+      "name": "TextChatCommandMatchMode",
+      "items": {
+        "Exact": 1,
+        "StartsWith": 0,
+        "WholeWord": 2
+      }
+    },
     "TextChatMessageStatus": {
       "name": "TextChatMessageStatus",
       "items": {
@@ -109741,6 +111854,14 @@
         "Grow": 1,
         "None": 0,
         "Shrink": 2
+      }
+    },
+    "UIInteractionMode": {
+      "name": "UIInteractionMode",
+      "items": {
+        "AllowUserChoice": 0,
+        "FocusSelection": 1,
+        "VirtualCursor": 2
       }
     },
     "UITheme": {
@@ -110218,6 +112339,16 @@
         "Foliage": 2,
         "Turbulence": 0,
         "Whistle": 1
+      }
+    },
+    "WindowFullscreenMethod": {
+      "name": "WindowFullscreenMethod",
+      "items": {
+        "InGameMenu": 2,
+        "KeyboardShortcut": 1,
+        "OsWindowControl": 0,
+        "Programmatic": 4,
+        "TitleBar": 3
       }
     },
     "WindowState": {
